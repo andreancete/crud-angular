@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nome": "Angular",
+    "categoria": "Front-end",
+    "duracao": "120 horas"
+  },
+  {
+    "id": 2,
+    "nome": "React",
+    "categoria": "Front-end",
+    "duracao": "100 horas"
+  },
+  {
+    "id": 3,
+    "nome": "Node.js",
+    "categoria": "Back-end",
+    "duracao": "150 horas"
+  }
+]
