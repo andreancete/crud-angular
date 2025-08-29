@@ -1,7 +1,12 @@
 <mat-card class="mat-elevation-z8">
   <div class="header">
     <h2>Cursos Disponíveis</h2>
-    <button mat-raised-button color="primary">
+    <button
+      (click)="onNovoCurso()"
+      mat-raised-button
+      color="primary"
+      aria-label="Novo curso"
+    >
       <mat-icon>add</mat-icon>
       Novo
     </button>
@@ -56,6 +61,7 @@
             mat-icon-button
             color="accent"
             aria-label="Alterar"
+            [routerLink]="['/cursos/alterar', element.id]"
             (click)="onEditar(element)"
           >
             <mat-icon>edit</mat-icon>

@@ -1,0 +1,172 @@
+<mat-card class="card">
+  <form [formGroup]="cursoForm" (ngSubmit)="onSubmit()" novalidate>
+    <mat-toolbar color="primary">
+      <span>Cadastro de Curso</span>
+    </mat-toolbar>
+    <div class="mat-elevation-z8">
+      <p>
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label for="nome">Nome:</mat-label>
+          <input
+            matInput
+            placeholder="Nome do curso"
+            id="nome"
+            formControlName="nome"
+            type="text"
+          />
+          @if (f['nome'].errors && f['nome'].errors['required']) {
+          <mat-hint>{{
+            formUtilsService.getErrorMessage(cursoForm, "nome")
+          }}</mat-hint>
+          }
+        </mat-form-field>
+      </p>
+
+      <p>
+        <mat-form-field class="full-width">
+          <mat-label>Categoria</mat-label>
+          <mat-select formControlName="categoria">
+            <mat-option value="Front-end">Front-end</mat-option>
+            <mat-option value="Back-end">Back-end</mat-option>
+            <mat-option value="Full-stack">Full-stack</mat-option>
+            <mat-option value="Mobile">Mobile</mat-option>
+          </mat-select>
+          @if (f['categoria'].errors && f['categoria'].errors['required']) {
+          <mat-hint>{{
+            formUtilsService.getErrorMessage(cursoForm, "categoria")
+          }}</mat-hint>
+          }
+        </mat-form-field>
+      </p>
+      <p>
+        <mat-form-field class="full-width">
+          <mat-label>Duração</mat-label>
+          <mat-select formControlName="duracao">
+            <mat-option value="10 horas">10 horas</mat-option>
+            <mat-option value="20 horas">20 horas</mat-option>
+            <mat-option value="30 horas">30 horas</mat-option>
+            <mat-option value="40 horas">40 horas</mat-option>
+          </mat-select>
+          @if (f['duracao'].errors && f['duracao'].errors['required']) {
+          <mat-hint>{{
+            formUtilsService.getErrorMessage(cursoForm, "duracao")
+          }}</mat-hint>
+          }
+        </mat-form-field>
+      </p>
+      <div class="mat-elevation-z8">
+        <mat-toolbar>
+          <span>Aulas do {{ cursoForm.get("nome")?.value }}</span>
+          <span class="spacer"></span>
+          <button
+            type="button"
+            mat-icon-button
+            color="accent"
+            (click)="onAddAula()"
+          >
+            <mat-icon>add</mat-icon>
+          </button>
+        </mat-toolbar>
+
+        <h3>Aulas</h3>
+        @if (formUtilsService.isFormArrayRequired(cursoForm, 'aulas')) {
+        <mat-error>Aulas são obrigatórias.</mat-error>
+        }
+
+        <table formArrayName="aulas" style="width: 100%">
+          <thead>
+            <tr>
+              <th>Aula</th>
+              <th>Título</th>
+              <th>Descrição</th>
+              <th>Url</th>
+              <th>Duração</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (aula of aulasFormArray.controls; track $index; let i = $index)
+            {
+
+            <tr [formGroupName]="i">
+              <td>{{ i + 1 }}</td>
+              <td>
+                <mat-form-field class="full-width" appearance="fill">
+                  <mat-label for="titulo">Título:</mat-label>
+                  <input
+                    matInput
+                    placeholder="Título da aula"
+                    id="titulo"
+                    formControlName="titulo"
+                    type="text"
+                  />
+                </mat-form-field>
+              </td>
+              <td style="width: 50%">
+                <mat-form-field
+                  class="full-width"
+                  appearance="fill"
+                  style="width: 100%"
+                >
+                  <mat-label for="descricao">Descrição:</mat-label>
+                  <input
+                    matInput
+                    placeholder="Descrição da aula"
+                    id="descricao"
+                    formControlName="descricao"
+                    type="text"
+                  />
+                </mat-form-field>
+              </td>
+              <td>
+                <mat-form-field class="full-width" appearance="fill">
+                  <mat-label for="url">Url:</mat-label>
+                  <input
+                    matInput
+                    placeholder="Url da aula"
+                    id="url"
+                    formControlName="videoUrl"
+                    type="text"
+                  />
+                </mat-form-field>
+              </td>
+              <mat-form-field class="full-width">
+                <mat-label>Duração</mat-label>
+                <mat-select formControlName="duracao">
+                  <mat-option value="1 horas">1 horas</mat-option>
+                  <mat-option value="2 horas">2 horas</mat-option>
+                  <mat-option value="3 horas">3 horas</mat-option>
+                  <mat-option value="4 horas">4 horas</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <td>
+                <button
+                  type="button"
+                  mat-icon-button
+                  color="warn"
+                  (click)="onRemoveAula(i)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <button mat-raised-button color="primary" type="submit">
+      Salvar Curso
+    </button>
+    <button
+      mat-raised-button
+      color="secondary"
+      type="button"
+      (click)="onCancel()"
+    >
+      Cancelar
+    </button>
+  </form>
+</mat-card>
